@@ -1,0 +1,1 @@
+jotaOS currently implements two filesystems: ISO9660 (the one used in CDs) and [JOTAFS](https://github.com/jotaOS/jotaOS/wiki/JOTAFS).
