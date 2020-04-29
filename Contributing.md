@@ -4,4 +4,4 @@ Report bugs in the [issues page](https://github.com/jotaOS/jotaOS/issues) and vu
 
 If the bug/vuln is about a subrepository of jotaOS, please perform that action in the corresponding repository.
 
-General submissions, if you know what you're doing, are welcome at [my email](jlxip@protonmail.com). No stuff like «can you port Python».
+General submissions, if you know what you're doing, are welcome at [my email](mailto:jlxip@protonmail.com). No stuff like «can you port Python».
