@@ -1,15 +1,15 @@
-JOTAFS is a simplified (and arguably worse) version of ext2.
+JOTAFS is the filesystem jotaOS uses. It's based on `ext2` concepts, but there are huge differences (such as [permissions](https://github.com/jotaOS/jotaOS/wiki/Permissions)).
 
 Some aclarations:
-- Everything is in Little-Endian.
-- When I say «sector» I mean «physical block» (doesn't actually have to be a physical sector).
+- Everything is Little-Endian.
+- When I say «sector» I mean «physical block» (512 bytes, doesn't actually have to be a physical sector).
 - The filesystem consists in the superblock, inodes, and blocks.
-- The superblock contains information about the later three.
-- An inode is an array of 128 bytes containing all metadata about a file but its name.
+- The superblock contains information about the later two.
+- An inode is a 128 bytes long structure containing all metadata about a file but its name.
 - A block is a sector containing raw data (the contents of a file).
-- Bitmaps will be used in order to find free blocks. They are contiguous in disk.
+- Bitmaps will be used in order to find free blocks, which are contiguous in disk.
 
-The first sector contains the first stage of the bootloader.
+The first sector of the drive contains the first stage of the bootloader.
 The second sector is the superblock, which contains the following fields:
 
 | Start byte | Size (bytes) | Description |
@@ -24,7 +24,7 @@ The second sector is the superblock, which contains the following fields:
 | 32  | 4   | Sector of the first block |
 | 36  | 476 | Unused |
 
-Then, inodes. There are four of them in each sector, and the first inode is the number 1, as 0 is reserved for the null inode (necessary for the linked list). Their structure depends on the first byte. If it's 0x00, the inode is free. If it's 0x01, it's in use. This way, fields are overlapped.
+Then, inodes. There are four of them in each sector, and the first inode is the number 1, as 0 is reserved for the null inode (see below). Their structure depends on the first byte. If it's 0x00, the inode is free. If it's 0x01, it's in use. This way, fields are overlapped.
 
 If the inode is free, this is its structure:
 
@@ -35,9 +35,9 @@ If the inode is free, this is its structure:
 | 4   | 4   | Sector number of the next free inode. 0 if it's there isn't. |
 | 8  | 120 | Padding to 128 bytes. |
 
-This way, the free inodes form a singly linked list in disk, which behaves like a queue.
+The free inodes form a singly linked list on disk, which behaves like a queue.
 
-If it's in use, it's as follows:
+If it's in use, its structure is as follows:
 
 | Start byte | Size (bytes) | Description |
 | --- | --- | --- |
