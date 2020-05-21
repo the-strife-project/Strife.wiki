@@ -1,1 +1,1 @@
-STUB. Not implemented yet. It's in [the TODO](https://jlxip.net/jotaOS/TODO.html).
+STUB. Not implemented yet. It's in [the TODO](https://jlxip.net/jotaOS/TODO.html). This should be in the sidebar before JOTAFS.
