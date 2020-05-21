@@ -1,1 +1,1 @@
-jotaOS currently implements two filesystems: ISO9660 (the one used in CDs) and [JOTAFS](https://github.com/jotaOS/jotaOS/wiki/JOTAFS).
+jotaOS implements three filesystems: ISO9660 (the one used in CDs), [JOTAFS](https://github.com/jotaOS/jotaOS/wiki/JOTAFS) and [JRAMFS](https://github.com/jotaOS/jotaOS/wiki/JRAMFS).
