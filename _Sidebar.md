@@ -1,6 +1,6 @@
 ## Welcome!
 * [Home](https://github.com/jotaOS/jotaOS/wiki)
-* [Building](https://github.com/jotaOS/jotaOS/wiki/Building)
+* [Getting jotaOS](https://github.com/jotaOS/jotaOS/wiki/Getting-jotaOS)
 * [Contributing](https://github.com/jotaOS/jotaOS/wiki/Contributing)
 
 ***
