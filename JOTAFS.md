@@ -22,7 +22,9 @@ The second sector is the superblock, which contains the following fields:
 | 24  | 4   | Sector of the first block bitmap |
 | 28  | 4   | ID of the first non-full bitmap |
 | 32  | 4   | Sector of the first block |
-| 36  | 476 | Unused |
+| 36  | 4   | Padding. Unused. |
+| 40  | 8   | UUID. |
+| 48  | 476 | Unused |
 
 Then, inodes. There are four of them in each sector, and the first inode is the number 1, as 0 is reserved for the null inode (see below). Their structure depends on the first byte. If it's 0x00, the inode is free. If it's 0x01, it's in use. This way, fields are overlapped.
 
