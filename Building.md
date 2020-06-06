@@ -37,6 +37,6 @@ make install-gcc
 
 Now write `PATH="$HOME/opt/cross/bin:$PATH"` at the end of your shell profile (.bashrc, .zshrc...)
 
-To compile jotaOS, open a new terminal in the directory, and run `make`.
+To compile jotaOS, open a new terminal in the directory, and run `make`. For faster compile times, use `make -jN` where `N` is the number of cores + 1 of your computer.
 
 You can use `make run` to compile and run `qemu`, `make runHDD` to run with `qemu` twice (once from the CD, the second one from the virtual HDD), or `make debug` to compile and run `bochs` (same with `make debugHDD).
