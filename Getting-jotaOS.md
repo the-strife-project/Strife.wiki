@@ -1,3 +1,12 @@
+# The immediate way - Getting a build
+Automated builds (through Travis CI, therefore trustworthy) are available to the public.
+* Click [here](https://github.com/jotaOS/jotaOS/releases/latest/download/jotaOS.iso.xz) to get the latest compressed (xz) version.
+* Click [here](https://github.com/jotaOS/jotaOS/releases/latest/download/jotaOS.iso) to get the latest uncompressed version.
+
+# The easy way - Using the docker image
+TODO
+
+# The hard way - Compiling it yourself
 First, you have to clone the repository. As jotaOS uses git submodules, it's different than usual.
 - Clone with `git clone --recursive https://github.com/jotaOS/jotaOS`
 - Pull with `git pull --recurse-submodules`
@@ -39,4 +48,4 @@ Now write `PATH="$HOME/opt/cross/bin:$PATH"` at the end of your shell profile (.
 
 To compile jotaOS, open a new terminal in the directory, and run `make`. For faster compile times, use `make -jN` where `N` is the number of cores + 1 of your computer.
 
-You can use `make run` to compile and run `qemu`, `make runHDD` to run with `qemu` twice (once from the CD, the second one from the virtual HDD), or `make debug` to compile and run `bochs` (same with `make debugHDD).
+You can use `make run` to compile and run `qemu`, `make runHDD` to run with `qemu` twice (once from the CD, the second one from the virtual HDD), or `make debug` to compile and run `bochs` (same with `make debugHDD`).
