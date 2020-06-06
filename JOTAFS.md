@@ -1,4 +1,4 @@
-JOTAFS is the filesystem jotaOS uses. It's based on `ext2` concepts, but there are huge differences (such as [permissions](https://github.com/jotaOS/jotaOS/wiki/Permissions)).
+JOTAFS is the filesystem jotaOS uses. It's based on `ext2` concepts, but there are huge differences (such as [permissions](https://github.com/jotaOS/jotaOS/wiki/Permissions), filetypes and data structures).
 
 Some aclarations:
 - Everything is Little-Endian.
@@ -44,8 +44,7 @@ If it's in use, its structure is as follows:
 | Start byte | Size (bytes) | Description |
 | --- | --- | --- |
 | 0   | 1   | Fixed to 1. |
-| 1   | 3   | Padding. Unused. |
-| 4   | 4   | Number of (hard) links. |
+| 1   | 7   | Padding. Unused. |
 | 8   | 8   | File size (bytes) |
 | 16  | 4   | Creation time (POSIX) |
 | 20  | 4   | Last modification time (POSIX) |
@@ -95,10 +94,9 @@ The filetype:
 | 2     | FIFO (pipe). |
 | 3     | Suction pipe. |
 | 4     | Socket. |
-| 5     | Volatile (in RAM). |
-| 6     | System (regular) file. Cannot be deleted, and has a reserved inode number. |
-| 7     | Soft link. |
-| 8-255 | Unused. In case there's need for more. |
+| 5     | System (regular) file. Cannot be deleted, and has a reserved inode number. |
+| 6     | Soft link. |
+| 7-255 | Unused. In case there's need for more. |
 
 Flags:
 
