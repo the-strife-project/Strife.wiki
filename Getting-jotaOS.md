@@ -4,7 +4,18 @@ Automated builds (through Travis CI, therefore trustworthy) are available to the
 * Click [here](https://github.com/jotaOS/jotaOS/releases/latest/download/jotaOS.iso) to get the latest uncompressed version.
 
 # The easy way - Using the docker image
-TODO
+A docker image is available to build jotaOS yourself. Pull it with:
+```
+docker pull jlxip/jotaos-build-tools
+```
+Once pulled, clone the repository somewhere with:
+```
+git clone --recurse https://github.com/jotaOS/jotaOS
+```
+To compile it, run:
+```
+cd jotaOS && docker run --rm -v `pwd`:/root/jotaOS -w /root/jotaOS -t jlxip/jotaos-build-tools sh /root/build-travis.sh
+```
 
 # The hard way - Compiling it yourself
 First, you have to clone the repository. As jotaOS uses git submodules, it's different than usual.
