@@ -4,7 +4,7 @@ The MPI jotaOS implements is based on the idea of channels. When two processes w
 
 A channel can be transferred from parent to child (exclusively) using `std::Channel::transfer(PID_t target)`; and the child must be listening with `std::listenTransfer()`, which returns the same `Channel` object, and the parent's is invalidated.
 
-Once a channel has been established, messages are sent with `std::Channel::send<T>(T* data, size_t tag=0, size_t count=1)`, and received with `std::Channel::recv<T>(T* dest, size_t count=1)` (which returns `tag`). A message's `tag` can be received for later `recv` managing using `std::Channel::info<T>()`. All of them are templates, so a channel can send and receive any type of object as long as it uses only static memory. All of these operations are synchronous, as some Jochen Liedtke's ideas are used.
+Once a channel has been established, messages are sent with `std::Channel::send<T>(T* data, size_t count=1, size_t tag=0)`, and received with `std::Channel::recv<T>(T* dest, size_t count=1)` (which returns `tag`). A message's `tag` can be received for later `recv` managing using `std::Channel::info<T>()`. There is also `std::Channel::directSend<T>(T* data, size_t count=1, size_t tag=0)`, which doesn't copy any information, just mounts the pages which contain the data on the server (RO + COW), but it should only be used when the server is trusted, and for big amounts of data. All of them are templates, so a channel can send and receive any type of object as long as it uses only static memory. All of these operations are synchronous, as some Jochen Liedtke's ideas are used.
 
 Tag `0xFFFFFFFF` is reserved in case there's a connection error.
 
