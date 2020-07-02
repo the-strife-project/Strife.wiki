@@ -6,6 +6,8 @@ A channel can be transferred from parent to child (exclusively) using `std::Chan
 
 Once a channel has been established, messages are sent with `std::Channel::send<T>(T* data, size_t tag=0, size_t count=1)`, and received with `std::Channel::recv<T>(T* dest, size_t count=1)` (which returns `tag`). A message's `tag` can be received for later `recv` managing using `std::Channel::info<T>()`. All of them are templates, so a channel can send and receive any type of object as long as it uses only static memory. All of these operations are synchronous, as some Jochen Liedtke's ideas are used.
 
+Tag `0xFFFFFFFF` is reserved in case there's a connection error.
+
 The accepted data type is set by the process who executes `recv`. If the one which runs `send` sends a different data type than expected (`count * sizeof(T)` values do not match), it will be terminated.
 
 In jotaOS, processes can have names which may not correlate to the binary name itself. A public name is set with `std::publish(const char* name)`, and any process can look up the PID using the name with `discover(const char* name)`, which returns an `std::Discovery`, an object with a public attribute `PID`, and a method `good()`, which returns whether the discovery was successful.
