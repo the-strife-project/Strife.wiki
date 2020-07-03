@@ -10,7 +10,7 @@ There is also `std::Channel::directSend<T>(T* data, size_t count=1, size_t tag=0
 
 All of these operations are templates, so a channel can send and receive any type of object as long as it uses only static memory. They are also synchronous, as some Jochen Liedtke's ideas are used.
 
-Tag `0xFFFFFFFF` is reserved in case there's a connection error.
+Tag `~0` (aka `MPI_TAG_CLOSED`) is reserved in case there's a connection error (the other party closed the channel).
 
 The accepted data type is set by the process who executes `recv`. If the one which runs `send` sends a different data type than expected (`count * sizeof(T)` values do not match), it will be terminated.
 
